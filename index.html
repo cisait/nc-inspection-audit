@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NC Inspection Camera Audit | Jiffy Lube Carolinas</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Same brand system as the CISA supply order and job application pages. */
+:root {
+  --brand: #C8102E; --brand-ink: #9E0B23; --brand-wash: #FBEFF2;
+  --ink: #1D2125; --ink-soft: #4A5058; --line: #D6D9DE; --mist: #EEF0F2;
+  --paper: #FFFFFF; --bg: #F6F7F8;
+  --amber: #FFC72C; --amber-wash: #FFF4D1; --amber-ink: #7A5200;
+  --ok: #1E7B4A; --ok-wash: #E7F4EC; --band: #C8102E;
+  --shadow: 0 1px 2px rgba(29,33,37,.06), 0 6px 20px rgba(29,33,37,.08);
+  --display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 12px; --r-sm: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-ink: #FF8C9C; --brand-wash: #33191E;
+    --ink: #ECEEF0; --ink-soft: #A9B0B8; --line: #31363C; --mist: #262A2F; --paper: #1B1E22; --bg: #121417;
+    --amber-wash: #3A2F12; --amber-ink: #FFD467; --ok: #67CB92; --ok-wash: #163222; --band: #A30D26;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.45 var(--body); -webkit-font-smoothing: antialiased; padding-bottom: 96px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 760px; margin: 0 auto; }
+
+.masthead { background: var(--band); color: #fff; padding-top: env(safe-area-inset-top, 0px); }
+.masthead .wrap { padding-block: 20px 22px; }
+.brand { margin: 0 0 6px; font: 700 13px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
+.masthead h1 { margin: 0; font: 800 clamp(30px, 7vw, 42px)/.95 var(--display); letter-spacing: .01em; }
+.masthead p.sub { margin: 8px 0 0; font-size: 15px; opacity: .92; max-width: 46ch; }
+
+.testbar { background: var(--amber-wash); color: var(--amber-ink); font-weight: 600; font-size: 14px; }
+.testbar .wrap { padding-block: 8px; }
+
+main .wrap { padding-block: 18px 8px; display: grid; gap: 16px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 18px; }
+.card h2 { margin: 0 0 14px; font: 700 20px/1.1 var(--display); letter-spacing: .01em; }
+.card h2 small { font: 500 14px var(--body); color: var(--ink-soft); margin-left: 6px; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.grid .full { grid-column: 1 / -1; }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+label.f { display: grid; gap: 5px; font-weight: 600; font-size: 14px; }
+label.f .opt { font-weight: 400; color: var(--ink-soft); }
+input[type=text], input[type=date], input[type=time], select, textarea {
+  width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: var(--paper); font-size: 16px; font-weight: 400;
+}
+textarea { min-height: 90px; resize: vertical; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.qs { list-style: none; margin: 0; padding: 0; }
+.q { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px 12px; padding: 12px 0; border-top: 1px solid var(--mist); }
+.q:first-child { border-top: 0; padding-top: 2px; }
+.q .n { width: 28px; height: 28px; border-radius: 50%; background: var(--mist); color: var(--ink-soft); display: grid; place-items: center; font: 700 14px var(--display); }
+.q.yes .n { background: var(--ok-wash); color: var(--ok); }
+.q.no .n { background: var(--brand-wash); color: var(--brand-ink); }
+.q .t { font-weight: 500; }
+.q .t .hint { display: block; font-weight: 400; font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+.yn { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.yn input { position: absolute; opacity: 0; pointer-events: none; }
+.yn label { min-width: 58px; min-height: 40px; padding: 0 14px; display: grid; place-items: center; font-weight: 700; font-size: 15px; color: var(--ink-soft); cursor: pointer; user-select: none; }
+.yn label + input + label { border-left: 1px solid var(--line); }
+.yn input:focus-visible + label { outline: 3px solid var(--amber); outline-offset: -3px; }
+.yn input.y:checked + label { background: var(--ok); color: #fff; }
+.yn input.no:checked + label { background: var(--brand); color: #fff; }
+@media (max-width: 480px) {
+  .q { grid-template-columns: 30px 1fr; }
+  .q .yn { grid-column: 2; justify-self: start; }
+}
+.q.missing .t { color: var(--brand-ink); }
+
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--paper); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(29,33,37,.08); padding-bottom: env(safe-area-inset-bottom, 0px); z-index: 10; }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 12px; }
+.score { display: flex; align-items: baseline; gap: 10px; }
+.score b { font: 800 30px/1 var(--display); }
+.score span { color: var(--ink-soft); font-size: 14px; }
+.btn { border: 0; border-radius: 999px; background: var(--brand); color: #fff; font: 700 17px var(--display); letter-spacing: .03em; padding: 0 24px; min-height: 48px; text-transform: uppercase; }
+.btn:disabled { background: var(--mist); color: var(--ink-soft); cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--brand-ink); border: 2px solid currentColor; }
+
+.err { background: var(--brand-wash); color: var(--brand-ink); border-radius: var(--r-sm); padding: 10px 12px; font-weight: 600; }
+
+.done { text-align: center; padding: 28px 18px; }
+.done .big { font: 800 64px/1 var(--display); margin: 6px 0 2px; }
+.done p { margin: 6px auto; max-width: 44ch; color: var(--ink-soft); }
+.done .missed { text-align: left; max-width: 420px; margin: 14px auto 18px; }
+.done .missed li { margin: 2px 0; }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap gutter">
+    <p class="brand">Jiffy Lube · Carolinas</p>
+    <h1>Inspection Camera Audit</h1>
+    <p class="sub">NC state inspections. Watch the camera footage for one inspection and mark whether each check was done.</p>
+  </div>
+</header>
+<div class="testbar" id="testbar" hidden><div class="wrap gutter">Test mode: the email goes to it@cisalubes.com only.</div></div>
+
+<main>
+  <form class="wrap gutter" id="form" novalidate>
+    <section class="card" aria-labelledby="h-details">
+      <h2 id="h-details">Inspection</h2>
+      <div class="grid">
+        <label class="f">Your name
+          <input type="text" id="auditor" autocomplete="name" required maxlength="80">
+        </label>
+        <label class="f">Store
+          <select id="store" required><option value="">Choose a store</option></select>
+        </label>
+        <label class="f">Inspection date
+          <input type="date" id="date" required>
+        </label>
+        <label class="f">Time on camera <span class="opt">(optional)</span>
+          <input type="time" id="time">
+        </label>
+        <label class="f">Vehicle <span class="opt">(optional)</span>
+          <input type="text" id="vehicle" maxlength="120" placeholder="e.g. silver 2019 Honda Accord">
+        </label>
+        <label class="f">Invoice # <span class="opt">(optional)</span>
+          <input type="text" id="invoice" maxlength="40" inputmode="numeric">
+        </label>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-checks">
+      <h2 id="h-checks">Checklist <small>each check is worth the same</small></h2>
+      <ol class="qs" id="qs"></ol>
+    </section>
+
+    <section class="card" aria-labelledby="h-comments">
+      <h2 id="h-comments">Comments <small>(optional)</small></h2>
+      <textarea id="comments" maxlength="2000" aria-labelledby="h-comments"></textarea>
+    </section>
+
+    <div class="err" id="err" role="alert" hidden></div>
+  </form>
+
+  <section class="wrap gutter" id="done" hidden>
+    <div class="card done">
+      <p class="brand" style="color:var(--ink-soft);margin:0">Audit sent</p>
+      <div class="big num" id="doneScore"></div>
+      <p id="doneLine"></p>
+      <ul class="missed" id="doneMissed"></ul>
+      <button type="button" class="btn" id="again">Start another audit</button>
+    </div>
+  </section>
+</main>
+
+<div class="bar" id="bar">
+  <div class="wrap gutter">
+    <div class="score" aria-live="polite"><b class="num" id="pct">–</b><span id="progress">0 of 10 answered</span></div>
+    <button type="submit" form="form" class="btn" id="submit" disabled>Send audit</button>
+  </div>
+</div>
+
+<script>
+// Apps Script web app on cisalubes@gmail.com. The audit is handled by NCInspectionAudit.gs in the
+// "JL Supply Orders" project (same /exec URL as the supply order page), routed by action: "ncAudit".
+const API_URL = "https://script.google.com/macros/s/AKfycbxk75-YEs4MN7diRu8B3x49J54dM040IYrG6muyU5-vbDE-sHgJ-Ylx9nA5m7GQNAGj/exec";
+
+// NC stores only. Keep in step with STORES in the Apps Script.
+const STORES = [
+  ["41",   "Charlotte – Eastway Dr"],
+  ["1214", "Matthews – Matthews-Mint Hill Rd"],
+  ["2484", "Monroe – W Roosevelt Blvd"],
+  ["2485", "Pineville – N Polk St"],
+  ["2632", "Charlotte – E WT Harris Blvd"],
+  ["2973", "Charlotte – Monroe Rd"],
+  ["3148", "Cornelius – W Catawba Ave"],
+  ["3149", "Mooresville – W Plaza Dr"],
+  ["3150", "Gastonia – Union Rd"],
+  ["3212", "Mocksville – Yadkinville Rd"],
+  ["3850", "Salisbury – Jake Alexander Blvd"],
+  ["3855", "Charlotte – South Blvd"],
+  ["4056", "Charlotte – W WT Harris Blvd"],
+];
+
+const QUESTIONS = [
+  ["Car driven in by the inspector"],
+  ["Horn honked"],
+  ["Lights checked"],
+  ["Wipers checked", "Tested and physically inspected"],
+  ["Hood up during the entire inspection"],
+  ["Component sticker checked"],
+  ["Car lifted and suspension free play checked"],
+  ["Light housings checked", "For missing pieces or standing water"],
+  ["Brakes visually inspected"],
+  ["Tire tread depth checked"],
+];
+
+const TEST = new URLSearchParams(location.search).get("test") === "1";
+const $ = id => document.getElementById(id);
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+// Build the form
+$("testbar").hidden = !TEST;
+for (const [n, label] of STORES) $("store").add(new Option(`${n} · ${label}`, n));
+$("qs").innerHTML = QUESTIONS.map(([q, hint], i) => `
+  <li class="q" id="q${i}">
+    <span class="n">${i + 1}</span>
+    <span class="t">${q}${hint ? `<span class="hint">${hint}</span>` : ""}</span>
+    <span class="yn" role="radiogroup" aria-label="${q}">
+      <input type="radio" class="y" name="a${i}" id="a${i}y" value="yes"><label for="a${i}y">Yes</label>
+      <input type="radio" class="no" name="a${i}" id="a${i}n" value="no"><label for="a${i}n">No</label>
+    </span>
+  </li>`).join("");
+
+function today() { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+function reset() {
+  $("form").reset();
+  $("auditor").value = store.get("ncaudit.name") || "";
+  $("date").value = today();
+  document.querySelectorAll(".q").forEach(li => li.classList.remove("yes", "no", "missing"));
+  $("err").hidden = true;
+  update();
+}
+
+function answers() { return QUESTIONS.map((_, i) => (document.querySelector(`input[name=a${i}]:checked`) || {}).value || ""); }
+
+function update() {
+  const a = answers();
+  const done = a.filter(Boolean).length, yes = a.filter(x => x === "yes").length;
+  a.forEach((v, i) => { const li = $("q" + i); li.classList.toggle("yes", v === "yes"); li.classList.toggle("no", v === "no"); if (v) li.classList.remove("missing"); });
+  $("pct").textContent = done ? Math.round(yes / QUESTIONS.length * 100) + "%" : "–";
+  $("pct").style.color = !done ? "" : yes / QUESTIONS.length >= .9 ? "var(--ok)" : yes / QUESTIONS.length >= .7 ? "var(--amber-ink)" : "var(--brand-ink)";
+  $("progress").textContent = done < QUESTIONS.length ? `${done} of ${QUESTIONS.length} answered` : `${yes} of ${QUESTIONS.length} done`;
+  $("submit").disabled = false;
+}
+$("form").addEventListener("change", update);
+
+function problem() {
+  if (!$("auditor").value.trim()) return ["Enter your name.", $("auditor")];
+  if (!$("store").value) return ["Choose the store.", $("store")];
+  if (!$("date").value) return ["Enter the inspection date.", $("date")];
+  const a = answers(), first = a.indexOf("");
+  if (first >= 0) {
+    a.forEach((v, i) => $("q" + i).classList.toggle("missing", !v));
+    return [`Answer all ${QUESTIONS.length} checks (${a.filter(x => !x).length} left).`, $("a" + first + "y")];
+  }
+  return null;
+}
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const p = problem();
+  if (p) { $("err").textContent = p[0]; $("err").hidden = false; p[1].focus(); p[1].scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+  $("err").hidden = true;
+  const btn = $("submit"); btn.disabled = true; btn.textContent = "Sending…";
+  const a = answers();
+  try {
+    const resp = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },   // text/plain skips a CORS preflight Apps Script can't answer
+      body: JSON.stringify({
+        action: "ncAudit",
+        auditor: $("auditor").value.trim(), store: $("store").value, date: $("date").value, time: $("time").value,
+        vehicle: $("vehicle").value.trim(), invoice: $("invoice").value.trim(), comments: $("comments").value.trim(),
+        answers: a, website: $("website").value, test: TEST,
+      }),
+    });
+    const r = await resp.json();
+    if (!r.ok) throw new Error(r.error || "The audit didn't go through.");
+    store.set("ncaudit.name", $("auditor").value.trim());
+    const s = $("store").value;
+    $("doneScore").textContent = r.pct + "%";
+    $("doneScore").style.color = r.pct >= 90 ? "var(--ok)" : r.pct >= 70 ? "var(--amber-ink)" : "var(--brand-ink)";
+    $("doneLine").textContent = `${r.yes} of ${r.total} checks done. ` +
+      (TEST ? "Test email sent to it@cisalubes.com." : `Emailed to store ${s}, the district manager, Robert and Tripp.`);
+    const missed = QUESTIONS.filter((_, i) => a[i] === "no").map(q => q[0]);
+    $("doneMissed").innerHTML = missed.length ? "<b>Missed:</b>" + missed.map(m => `<li>${m}</li>`).join("") : "";
+    $("form").hidden = true; $("bar").hidden = true; $("done").hidden = false;
+    window.scrollTo({ top: 0 });
+  } catch (err) {
+    $("err").textContent = (err && err.message && !/fetch|network/i.test(err.message)) ? err.message : "Couldn't reach the server. Check the connection and try again.";
+    $("err").hidden = false;
+  } finally {
+    btn.disabled = false; btn.textContent = "Send audit";
+  }
+});
+
+$("again").addEventListener("click", () => { reset(); $("done").hidden = true; $("form").hidden = false; $("bar").hidden = false; window.scrollTo({ top: 0 }); });
+reset();
+</script>
+</body>
+</html>
