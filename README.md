@@ -3,7 +3,7 @@
 Form for auditing NC state inspections from the store cameras. Live at
 https://cisait.github.io/nc-inspection-audit/
 
-- 10 checks, each worth the same. The page shows the score as you go.
+- 9 checks, each worth the same. The page shows the score as you go.
 - On submit, the audit is emailed to the store inbox and its district manager, with Robert and Tripp copied.
 - Open the page with `?test=1` to send a test that only goes to it@cisalubes.com.
 
